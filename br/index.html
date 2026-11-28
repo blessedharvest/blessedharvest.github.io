@@ -216,6 +216,23 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
   };
   ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, primeiraInteracao, { once: true, capture: true }));
 
+  // Back redirect: quem aperta "Voltar" nesta página reabre a própria oferta (com as UTMs), em vez de sair do funil.
+  // O Chrome pula entradas de histórico criadas sem interação, então cria uma ao carregar e outra no primeiro toque.
+  const BACK_URL = location.href.split("#")[0];
+  let marcasVoltar = 0;
+  const marcarVoltar = () => {
+    if (marcasVoltar >= 2) return;
+    marcasVoltar++;
+    try { history.pushState({ back: marcasVoltar }, "", BACK_URL); } catch (e) {}
+  };
+  marcarVoltar();
+  const voltarNoPrimeiroToque = () => {
+    marcarVoltar();
+    ["pointerdown", "keydown"].forEach(t => document.removeEventListener(t, voltarNoPrimeiroToque, true));
+  };
+  ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, voltarNoPrimeiroToque, true));
+  window.addEventListener("popstate", () => { location.replace(BACK_URL); });
+
   document.getElementById("hoje").textContent =
     new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 
