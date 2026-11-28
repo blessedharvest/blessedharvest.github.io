@@ -160,5 +160,89 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
     setTimeout(() => { location.href = botao.href; }, 300);
   });
 </script>
+<script>
+  // Confetes explodindo quando a página abre (pedido do Ramon).
+  // Fica por cima de tudo sem bloquear clique e some sozinho em ~4 s. Quem pede "menos movimento" no celular não vê.
+  (function () {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const CORES = ["#e8c36a", "#f6dc94", "#c9952f", "#fff7e6", "#ffffff", "#e07a5f", "#81b29a", "#6fa8dc"];
+    const DURACAO = 4200, SUMIR = 900;
+    let canvas = null, ctx, pecas = [], larg, alt, ultimo, fim;
+
+    function medir() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = innerWidth; alt = innerHeight;
+      canvas.width = larg * dpr; canvas.height = alt * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function explosao(x, y, qtd, angMin, angMax, forca) {
+      for (let i = 0; i < qtd; i++) {
+        const ang = (angMin + Math.random() * (angMax - angMin)) * Math.PI / 180;
+        const v = forca * (0.55 + Math.random() * 0.6);
+        pecas.push({
+          x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v,
+          w: 6 + Math.random() * 6, h: 9 + Math.random() * 8,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+          giro: Math.random() * 6.28, vg: 0.08 + Math.random() * 0.12,
+          cor: CORES[(Math.random() * CORES.length) | 0],
+          redondo: Math.random() < 0.2
+        });
+      }
+    }
+
+    function quadro(t) {
+      if (ultimo === null) { ultimo = t; fim = t + DURACAO; }
+      const dt = Math.max(0, Math.min((t - ultimo) / 16.67, 3));
+      ultimo = t;
+      const restante = fim - t;
+      const alpha = restante < SUMIR ? Math.max(restante / SUMIR, 0) : 1;
+      const arrasto = Math.pow(0.97, dt);
+      ctx.clearRect(0, 0, larg, alt);
+      pecas = pecas.filter(p => p.y < alt + 40);
+      for (const p of pecas) {
+        p.vx *= arrasto;
+        p.vy = p.vy * arrasto + 0.14 * dt;
+        p.x += (p.vx + Math.sin(p.giro) * 0.8) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt; p.giro += p.vg * dt;
+        const vira = Math.abs(Math.cos(p.giro)); // o papel virando no ar
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.cor;
+        if (p.redondo) { ctx.beginPath(); ctx.ellipse(0, 0, p.w / 2, p.w / 2 * vira + 0.5, 0, 0, 6.29); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -(p.h * vira) / 2, p.w, p.h * vira + 0.5);
+        ctx.restore();
+      }
+      if (restante > 0 && pecas.length) { requestAnimationFrame(quadro); return; }
+      removeEventListener("resize", medir);
+      canvas.remove(); canvas = null; pecas = [];
+    }
+
+    function soltar() {
+      if (canvas) return;
+      canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext("2d");
+      if (!ctx) { canvas.remove(); canvas = null; return; }
+      medir();
+      addEventListener("resize", medir);
+      const mais = larg < 500 ? 1 : 1.4;
+      const forca = Math.max(alt, 600) / 48;
+      explosao(larg / 2, alt * 0.3, Math.round(90 * mais), 190, 350, forca * 0.75); // estouro no meio, perto do título
+      explosao(0, alt * 0.9, Math.round(55 * mais), 285, 322, forca * 1.35);        // canhão do canto esquerdo
+      explosao(larg, alt * 0.9, Math.round(55 * mais), 218, 255, forca * 1.35);     // canhão do canto direito
+      ultimo = null;
+      requestAnimationFrame(quadro);
+    }
+
+    soltar();
+    // Voltou pra página pelo cache do navegador: solta de novo
+    addEventListener("pageshow", e => { if (e.persisted) soltar(); });
+  })();
+</script>
 </body>
 </html>
