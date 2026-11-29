@@ -163,17 +163,17 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
       <a href="mailto:blessedharvest4@gmail.com">Suporte</a>
     </nav>
     <div>Colheita Abençoada · Suporte: blessedharvest4@gmail.com</div>
-    <div>Produto digital entregue por e-mail após a compra. Pagamento processado com segurança pela Cartpanda.</div>
+    <div>Produto digital entregue por e-mail após a compra. Pagamento processado com segurança pela Payt.</div>
     <div>Conteúdo devocional e inspiracional. Os resultados variam de pessoa para pessoa. Isto não é aconselhamento financeiro, médico ou profissional.</div>
   </footer>
 </main>
 <script>
-  // Links de checkout da CartPanda, um por valor (produto Colheita Abençoada, em reais)
+  // Links de checkout da Payt, um por valor (produto Colheita Abençoada, em reais)
   const CHECKOUT = {
-    "27": "https://lendarios-low.mycartpanda.com/checkout/214567958:1",
-    "47": "https://lendarios-low.mycartpanda.com/checkout/214568112:1",
-    "77": "https://lendarios-low.mycartpanda.com/checkout/214568113:1",
-    "100": "https://lendarios-low.mycartpanda.com/checkout/214568005:1",
+    "27": "https://checkout.payt.com.br/1f9ca9096e5f8868d5b1b18609b99970",
+    "47": "https://checkout.payt.com.br/d5cffe66958c152a1b7002e800ad6cf2",
+    "77": "https://checkout.payt.com.br/59a115ceb8bda74e08ec0bc5b41a0934",
+    "100": "https://checkout.payt.com.br/35d5c6b689a4bd2db8843f661814fb4b",
   };
 
   const params = new URLSearchParams(location.search);
@@ -246,7 +246,7 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
     a.href = url.toString();
   });
 
-  // Pixel: clique num valor = AddToCart (em reais); o InitiateCheckout e o Purchase quem dispara é a CartPanda; espera 300 ms pro evento sair antes de abrir o checkout
+  // Pixel: clique num valor = AddToCart (em reais); o InitiateCheckout e o Purchase quem dispara é a Payt; espera 300 ms pro evento sair antes de abrir o checkout
   document.querySelectorAll("[data-plano]").forEach(a => {
     a.addEventListener("click", ev => {
       const valor = Number(a.dataset.plano);
