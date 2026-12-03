@@ -150,3 +150,8 @@ a{color:var(--gold)}
 .check.on i{background:var(--ok);border-color:var(--ok);color:#0d0b12;font-weight:700}
 hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
 .caps-box{margin:.2rem 0 .8rem}.caps-box summary{display:inline-block;cursor:pointer;list-style:none;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-weight:700;font-size:.9rem}.caps-box summary::-webkit-details-marker{display:none}.caps-box[open] summary{margin-bottom:.6rem}
+/* orações nas horas do dia */
+.hora-linha{display:flex;gap:6px;margin:.6rem 0 .8rem}
+.hora-pill{flex:1;justify-content:center;min-height:42px;padding:.4rem .3rem;font-weight:600}
+.pill.ok{background:rgba(134,212,159,.16);border-color:var(--ok);color:var(--ok)}
+.card.horas h3{margin:.2rem 0 .6rem}

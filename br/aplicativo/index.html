@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mais um passo — Colheita Abençoada</title>
 <meta name="robots" content="noindex">
-<link rel="preload" as="image" href="img/hoje.jpg">
+<link rel="preload" as="image" href="video-app-capa.jpg">
+<noscript><style>.revelar{display:block!important}</style></noscript>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -90,6 +91,19 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
     background:rgba(11,10,16,.94); border-top:1px solid var(--line); transform:translateY(110%); transition:transform .25s; }
   .barra.on { transform:none; } .barra .btn { margin:0 auto; max-width:520px; animation:none; font-size:17px; padding:15px 12px; }
   body { padding-bottom:84px; }
+  .video-box { position:relative; width:min(100%, 330px); aspect-ratio:9/16; margin:8px auto 6px; border-radius:22px; overflow:hidden;
+    border:2px solid rgba(232,195,106,.55); box-shadow:0 22px 50px rgba(0,0,0,.6); background:#000; }
+  .video-box video { width:100%; height:100%; object-fit:cover; display:block; }
+  .som { position:absolute; left:50%; top:56%; transform:translateX(-50%); width:84%; border:0; border-radius:999px; padding:14px 12px;
+    background:var(--gold); color:#1a1408; font-weight:800; font-size:17px; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.55); animation:pulsa 1.6s infinite; }
+  .som[hidden] { display:none; }
+  @keyframes pulsa { 0%,100% { transform:translateX(-50%) scale(1); } 50% { transform:translateX(-50%) scale(1.04); } }
+  .prog { position:absolute; left:0; right:0; bottom:0; height:5px; background:rgba(255,255,255,.18); } .prog i { display:block; height:100%; width:0; background:var(--gold); }
+  main > .logo { width:auto; height:72px; margin-bottom:6px; }
+  main > h1 { font-size:26px; margin:10px 0 4px; }
+  .falando { text-align:center; color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .revelar { display:none; } body.revelado .revelar { display:block; animation:aparece .6s ease-out; }
+  @keyframes aparece { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
@@ -97,39 +111,47 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
   <div class="ok"><span aria-hidden="true">✓</span><span><b>Pedido recebido.</b> O seu Plano de Oração chega no seu e-mail assim que o pagamento for confirmado.</span></div>
   <img class="logo" src="../logo.png" alt="A hora é agora">
   <span class="tag">SÓ PARA QUEM ACABOU DE GARANTIR O PLANO</span>
-  <h1>O PDF você abre quando lembra. O App te lembra todo dia.</h1>
-  <p class="lead">O App Colheita Abençoada coloca o seu Plano de Oração dentro do celular: avisa na hora que você escolher, chama você pelo nome em cada oração e guarda cada pedido até a resposta chegar.</p>
-  <div class="hero"><img class="cel hero-cel" src="img/hoje.jpg" alt="Tela inicial do App Colheita Abençoada" width="720" height="1558"></div>
+  <h1>Espere! Antes de ir, uma mensagem para você</h1>
+  <div class="video-box">
+    <video id="vsl" src="video-app.mp4" poster="video-app-capa.jpg" width="540" height="960" playsinline muted autoplay preload="auto"></video>
+    <button class="som" id="som" type="button">🔊 Toque para ouvir</button>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+  <p class="falando">Jesus está falando com você</p>
+
+  <div class="revelar" id="depois">
+  <h2 style="text-align:center;margin:4px 0 6px">O devocional cuida da sua manhã. O App cuida do resto do dia.</h2>
+  <p class="lead">O App Colheita Abençoada chama você para orar nas horas do dia (9h, 12h, 15h e 21h), sempre com o seu nome, e ainda traz a jornada, os seus pedidos e a Bíblia inteira no celular.</p>
 
   <section class="price-card">
     <img class="icone-app" src="img/icone.png" alt="" width="64" height="64">
     <h2>App Colheita Abençoada</h2>
     <p class="fmt">No celular Android e no iPhone · não precisa de loja de aplicativos</p>
-    <p class="new">R$ 97<span class="mes">/mês</span></p>
-    <p class="once">assinatura mensal · cancele quando quiser · 7 dias de garantia</p>
-    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97/mês</a>
+    <p class="new">R$ 97<span class="mes"> · 30 dias de App</span></p>
+    <p class="once">pagamento único · sem cobrança automática · 7 dias de garantia</p>
+    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97</a>
     <a class="no nao" href="../obrigado/">Não, quero ficar só com o PDF</a>
   </section>
 
   <section class="card">
     <h3>O que muda com o App</h3>
-    <table class="compara"><thead><tr><th>SÓ O PDF</th><th>COM O APP</th></tr></thead><tbody><tr><td>Você precisa lembrar de abrir</td><td>Ele te lembra todo dia, na hora que você escolher</td></tr><tr><td>O mesmo texto pra todo mundo</td><td>Cada oração com o seu nome</td></tr><tr><td>Acaba no Dia 30</td><td>Mais 365 dias, um novo a cada dia</td></tr><tr><td>Pedidos esquecidos no papel</td><td>Cada pedido plantado, regado e colhido</td></tr><tr><td>Letra do tamanho do PDF</td><td>Letra grande e botão Ouvir em tudo</td></tr></tbody></table>
+    <table class="compara"><thead><tr><th>SÓ O PDF</th><th>COM O APP</th></tr></thead><tbody><tr><td>Você ora de manhã e o resto do dia passa</td><td>Uma oração com o seu nome às 9h, 12h, 15h e 21h</td></tr><tr><td>Você precisa lembrar de abrir</td><td>Ele te lembra todo dia, na hora que você escolher</td></tr><tr><td>O mesmo texto pra todo mundo</td><td>Cada oração com o seu nome</td></tr><tr><td>Acaba no Dia 30</td><td>Mais 365 dias, um novo a cada dia</td></tr><tr><td>Pedidos esquecidos no papel</td><td>Cada pedido plantado, regado e colhido</td></tr><tr><td>Letra do tamanho do PDF</td><td>Letra grande e botão Ouvir em tudo</td></tr></tbody></table>
   </section>
 
   <h3 style="color:var(--gold);font-size:20px;margin:6px 0 4px">Veja por dentro</h3>
   <p class="arraste">arraste para o lado ›</p>
-  <div class="carrossel"><figure><img class="cel" src="img/hoje.jpg" alt="Tela do app: Todo dia, a oração do dia esperando por você" width="720" height="1558" loading="eager"><figcaption>Todo dia, a oração do dia esperando por você</figcaption></figure><figure><img class="cel" src="img/oracao-com-nome.jpg" alt="Tela do app: Orações com o seu nome, pra ler ou ouvir" width="720" height="1558" loading="eager"><figcaption>Orações com o seu nome, pra ler ou ouvir</figcaption></figure><figure><img class="cel" src="img/colheita.jpg" alt="Tela do app: Plante cada pedido e veja as respostas chegando" width="720" height="1558" loading="lazy"><figcaption>Plante cada pedido e veja as respostas chegando</figcaption></figure><figure><img class="cel" src="img/orar.jpg" alt="Tela do app: 30 orações pra cada momento da vida" width="720" height="1558" loading="lazy"><figcaption>30 orações pra cada momento da vida</figcaption></figure><figure><img class="cel" src="img/biblia.jpg" alt="Tela do app: A Bíblia inteira, com letra grande e áudio" width="720" height="1558" loading="lazy"><figcaption>A Bíblia inteira, com letra grande e áudio</figcaption></figure><figure><img class="cel" src="img/jornada.jpg" alt="Tela do app: Os 30 dias marcados, um por um" width="720" height="1558" loading="lazy"><figcaption>Os 30 dias marcados, um por um</figcaption></figure><figure><img class="cel" src="img/ano.jpg" alt="Tela do app: Mais 365 dias: um novo liberado a cada dia" width="720" height="1558" loading="lazy"><figcaption>Mais 365 dias: um novo liberado a cada dia</figcaption></figure></div>
+  <div class="carrossel"><figure><img class="cel" src="img/hora.jpg" alt="Tela do app: Às 9h, 12h, 15h e 21h, uma oração com o seu nome" width="720" height="1558" loading="eager"><figcaption>Às 9h, 12h, 15h e 21h, uma oração com o seu nome</figcaption></figure><figure><img class="cel" src="img/hoje.jpg" alt="Tela do app: Todo dia, a oração do dia esperando por você" width="720" height="1558" loading="eager"><figcaption>Todo dia, a oração do dia esperando por você</figcaption></figure><figure><img class="cel" src="img/oracao-com-nome.jpg" alt="Tela do app: Orações com o seu nome, pra ler ou ouvir" width="720" height="1558" loading="lazy"><figcaption>Orações com o seu nome, pra ler ou ouvir</figcaption></figure><figure><img class="cel" src="img/colheita.jpg" alt="Tela do app: Plante cada pedido e veja as respostas chegando" width="720" height="1558" loading="lazy"><figcaption>Plante cada pedido e veja as respostas chegando</figcaption></figure><figure><img class="cel" src="img/orar.jpg" alt="Tela do app: 30 orações pra cada momento da vida" width="720" height="1558" loading="lazy"><figcaption>30 orações pra cada momento da vida</figcaption></figure><figure><img class="cel" src="img/biblia.jpg" alt="Tela do app: A Bíblia inteira, com letra grande e áudio" width="720" height="1558" loading="lazy"><figcaption>A Bíblia inteira, com letra grande e áudio</figcaption></figure><figure><img class="cel" src="img/jornada.jpg" alt="Tela do app: Os 30 dias marcados, um por um" width="720" height="1558" loading="lazy"><figcaption>Os 30 dias marcados, um por um</figcaption></figure><figure><img class="cel" src="img/ano.jpg" alt="Tela do app: Mais 365 dias: um novo liberado a cada dia" width="720" height="1558" loading="lazy"><figcaption>Mais 365 dias: um novo liberado a cada dia</figcaption></figure></div>
   <p class="exemplo">Telas reais do app. Nome e pedidos de exemplo.</p>
 
   <section class="card">
     <h3>Tudo o que vem no App</h3>
-    <ul class="lista"><li><span class="emo" aria-hidden="true">🌅</span><span><b>Hoje:</b> abriu o app, a oração do dia já está pronta, com o versículo do dia</span></li><li><span class="emo" aria-hidden="true">🔥</span><span><b>Sequência de dias:</b> você vê a chama crescer e não deixa a oração parar</span></li><li><span class="emo" aria-hidden="true">🌾</span><span><b>Jornada de 30 dias + Ano de Colheita:</b> o plano que você comprou e mais 365 dias, com um tema por mês</span></li><li><span class="emo" aria-hidden="true">🌱</span><span><b>Minha Colheita:</b> plante cada pedido, regue com oração e registre quando Deus responder</span></li><li><span class="emo" aria-hidden="true">🙏</span><span><b>Orar agora:</b> 30 orações para 15 momentos: ansiedade, medo, noite sem sono, família, filhos, saúde, trabalho, aperto financeiro, luto e mais</span></li><li><span class="emo" aria-hidden="true">📖</span><span><b>Bíblia completa em português:</b> procure "Salmos 23" e ela abre na hora</span></li><li><span class="emo" aria-hidden="true">🔊</span><span><b>Botão Ouvir e letra grande:</b> o app lê em voz alta, e a letra tem 3 tamanhos</span></li><li><span class="emo" aria-hidden="true">⏰</span><span><b>Lembrete diário:</b> na sua agenda, no horário que você escolher</span></li><li><span class="emo" aria-hidden="true">📲</span><span><b>Versículo no status:</b> a imagem fica pronta pra mandar no WhatsApp</span></li><li><span class="emo" aria-hidden="true">📓</span><span><b>Meu diário:</b> tudo o que você escreveu fica guardado no seu celular</span></li></ul>
+    <ul class="lista"><li><span class="emo" aria-hidden="true">🕘</span><span><b>Orações nas horas do dia:</b> às 9h, 12h, 15h e 21h, uma oração curta com o seu nome e um versículo, diferente em cada dia da semana, com aviso na agenda do celular</span></li><li><span class="emo" aria-hidden="true">🌅</span><span><b>Hoje:</b> abriu o app, a oração do dia já está pronta, com o versículo do dia</span></li><li><span class="emo" aria-hidden="true">🔥</span><span><b>Sequência de dias:</b> você vê a chama crescer e não deixa a oração parar</span></li><li><span class="emo" aria-hidden="true">🌾</span><span><b>Jornada de 30 dias + Ano de Colheita:</b> o plano que você comprou e mais 365 dias, com um tema por mês</span></li><li><span class="emo" aria-hidden="true">🌱</span><span><b>Minha Colheita:</b> plante cada pedido, regue com oração e registre quando Deus responder</span></li><li><span class="emo" aria-hidden="true">🙏</span><span><b>Orar agora:</b> 30 orações para 15 momentos: ansiedade, medo, noite sem sono, família, filhos, saúde, trabalho, aperto financeiro, luto e mais</span></li><li><span class="emo" aria-hidden="true">📖</span><span><b>Bíblia completa em português:</b> procure "Salmos 23" e ela abre na hora</span></li><li><span class="emo" aria-hidden="true">🔊</span><span><b>Botão Ouvir e letra grande:</b> o app lê em voz alta, e a letra tem 3 tamanhos</span></li><li><span class="emo" aria-hidden="true">⏰</span><span><b>Lembrete diário:</b> na sua agenda, no horário que você escolher</span></li><li><span class="emo" aria-hidden="true">📲</span><span><b>Versículo no status:</b> a imagem fica pronta pra mandar no WhatsApp</span></li><li><span class="emo" aria-hidden="true">📓</span><span><b>Meu diário:</b> tudo o que você escreveu fica guardado no seu celular</span></li></ul>
   </section>
 
   <section class="card">
     <h3>Como funciona</h3>
     <ol class="passos">
-      <li>Toque no botão dourado e confirme a assinatura.</li>
+      <li>Toque no botão dourado e confirme o pagamento.</li>
       <li>O link do App chega no seu e-mail, junto com o seu Plano de Oração.</li>
       <li>Abra no celular, entre com o seu e-mail e coloque o App na tela inicial. Pronto.</li>
     </ol>
@@ -137,25 +159,26 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
 
   <section class="card guarantee">
     <div class="seal">7 DIAS<br>✓</div>
-    <p><b>Garantia de 7 dias.</b> Se não for pra você, peça em até 7 dias pelo WhatsApp ou e-mail e devolvemos 100% do primeiro pagamento. <a href="../reembolso.html" style="color:var(--gold)">Política de reembolso</a></p>
+    <p><b>Garantia de 7 dias.</b> Se não for pra você, peça em até 7 dias pelo WhatsApp ou e-mail e devolvemos 100% do pagamento. <a href="../reembolso.html" style="color:var(--gold)">Política de reembolso</a></p>
   </section>
 
   <section class="card">
     <h3>Perguntas</h3>
-    <details><summary>Preciso baixar na Play Store ou na App Store?</summary><p>Não. O app abre pelo link que chega no seu e-mail e fica na tela inicial do celular, como qualquer aplicativo. Funciona no Android e no iPhone.</p></details><details><summary>Como é a cobrança?</summary><p>R$ 97 por mês, cobrados automaticamente todo mês até você cancelar. Não tem fidelidade nem multa.</p></details><details><summary>Como eu cancelo?</summary><p>É só chamar o suporte no WhatsApp (11) 97016-2385 ou pelo e-mail workempresas.org@gmail.com. O acesso continua até o fim do mês que você já pagou.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu dentro desse prazo, devolvemos 100% do primeiro pagamento.</p></details><details><summary>Já comprei a Colheita do Ano Inteiro. Vale a pena?</summary><p>Vale. O PDF é o texto. No app, os 365 dias chegam um por dia, com lembrete, áudio, orações com o seu nome e o campo dos seus pedidos.</p></details><details><summary>Não tenho jeito com celular. Consigo usar?</summary><p>Consegue. Os botões são grandes, a letra aumenta e o botão Ouvir lê tudo em voz alta. Se travar em alguma coisa, o suporte ajuda no WhatsApp.</p></details><details><summary>Alguém vê o que eu escrevo?</summary><p>Não. Os seus pedidos, o seu diário e as suas anotações ficam guardados no seu próprio celular.</p></details>
+    <details><summary>Preciso baixar na Play Store ou na App Store?</summary><p>Não. O app abre pelo link que chega no seu e-mail e fica na tela inicial do celular, como qualquer aplicativo. Funciona no Android e no iPhone.</p></details><details><summary>Como chegam as orações das horas?</summary><p>Na tela Hoje do App sempre aparece a oração da hora. E com um toque você coloca os avisos das 9h, 12h, 15h e 21h na agenda do celular: ele avisa mesmo com o App fechado.</p></details><details><summary>Como é o pagamento?</summary><p>Pagamento único de R$ 97, que libera o App por 30 dias. Não tem cobrança automática nem fidelidade.</p></details><details><summary>E depois dos 30 dias?</summary><p>O App avisa uns dias antes. Se quiser continuar, é só renovar com o mesmo e-mail, e tudo o que você escreveu continua lá. Se não renovar, nada é cobrado.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu dentro desse prazo, devolvemos 100% do pagamento. É só chamar no WhatsApp (11) 97016-2385 ou no e-mail workempresas.org@gmail.com.</p></details><details><summary>Já comprei a Colheita do Ano Inteiro. Vale a pena?</summary><p>Vale. O PDF é o texto. No app, os 365 dias chegam um por dia, com lembrete, áudio, orações com o seu nome e o campo dos seus pedidos.</p></details><details><summary>Não tenho jeito com celular. Consigo usar?</summary><p>Consegue. Os botões são grandes, a letra aumenta e o botão Ouvir lê tudo em voz alta. Se travar em alguma coisa, o suporte ajuda no WhatsApp.</p></details><details><summary>Alguém vê o que eu escrevo?</summary><p>Não. Os seus pedidos, o seu diário e as suas anotações ficam guardados no seu próprio celular.</p></details>
   </section>
 
   <section class="price-card">
     <img class="icone-app" src="img/icone.png" alt="" width="64" height="64">
     <h2>App Colheita Abençoada</h2>
     <p class="fmt">No celular Android e no iPhone · não precisa de loja de aplicativos</p>
-    <p class="new">R$ 97<span class="mes">/mês</span></p>
-    <p class="once">assinatura mensal · cancele quando quiser · 7 dias de garantia</p>
-    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97/mês</a>
+    <p class="new">R$ 97<span class="mes"> · 30 dias de App</span></p>
+    <p class="once">pagamento único · sem cobrança automática · 7 dias de garantia</p>
+    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97</a>
     <a class="no nao" href="../obrigado/">Não, quero ficar só com o PDF</a>
   </section>
 
   <p class="verse">"Elas se renovam a cada manhã. Grande é a sua fidelidade." (Lamentações 3:23)</p>
+  </div>
 
   <footer>
     <nav>
@@ -169,10 +192,10 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
     <div>Conteúdo devocional e inspiracional. Os resultados variam de pessoa para pessoa. Isto não é aconselhamento financeiro, médico ou profissional.</div>
   </footer>
 </main>
-<div class="barra" id="barra" aria-hidden="true"><a class="btn sim" href="../obrigado/" tabindex="-1">Sim, quero o App – R$ 97/mês</a></div>
+<div class="barra" id="barra" aria-hidden="true"><a class="btn sim" href="../obrigado/" tabindex="-1">Sim, quero o App – R$ 97</a></div>
 <script>
-  // Checkout da assinatura na Payt. Vazio = ainda não criado: o "Sim" leva pra /br/obrigado/.
-  const CHECKOUT = "";
+  // Checkout do App na Payt (R6G7JQ). Vazio = o "Sim" leva pra /br/obrigado/.
+  const CHECKOUT = "https://checkout.payt.com.br/85e5bde86b3898d2001f327c3b8bf05e";
   const PROXIMA = "../obrigado/";
   const params = new URLSearchParams(location.search);
   ["name", "nome"].forEach(k => params.delete(k));
@@ -185,7 +208,7 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
     a.href = comParams(CHECKOUT || PROXIMA);
     a.addEventListener("click", ev => {
       if (!window.fbq || !CHECKOUT) return;
-      fbq("track", "AddToCart", { content_name: "Colheita Abencoada App", content_ids: ["app-br-assinatura"], content_type: "product", value: 97.00, currency: "BRL", num_items: 1 });
+      fbq("track", "AddToCart", { content_name: "Colheita Abencoada App", content_ids: ["app-br-30dias"], content_type: "product", value: 97.00, currency: "BRL", num_items: 1 });
       ev.preventDefault();
       setTimeout(() => { location.href = a.href; }, 300);
     });
@@ -196,11 +219,29 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target));
     const passou = document.querySelector(".price-card").getBoundingClientRect().bottom < 0;
-    const on = passou && visiveis.size === 0;
+    const on = revelado && passou && visiveis.size === 0;
     barra.classList.toggle("on", on); barra.setAttribute("aria-hidden", on ? "false" : "true");
     barra.querySelector("a").tabIndex = on ? 0 : -1;
   });
   document.querySelectorAll(".price-card").forEach(c => io.observe(c));
+  // vídeo primeiro: a oferta aparece quando o Jesus termina de falar (ou em 40 s, se o vídeo não tocar)
+  var revelado = false;
+  const v = document.getElementById("vsl"), som = document.getElementById("som"), prog = document.getElementById("prog");
+  function revelar(rolar) {
+    if (revelado) return; revelado = true; document.body.classList.add("revelado");
+    try { sessionStorage.setItem("appVideoVisto", "1"); } catch (e) {}
+    if (rolar) setTimeout(() => document.querySelector(".price-card").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+  }
+  try { if (sessionStorage.getItem("appVideoVisto")) revelar(false); } catch (e) {}
+  som.addEventListener("click", () => { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); som.hidden = true; });
+  v.addEventListener("click", () => { if (v.muted) return som.click(); v.paused ? v.play() : v.pause(); });
+  v.addEventListener("timeupdate", () => {
+    if (v.duration) prog.style.width = (100 * v.currentTime / v.duration) + "%";
+    if (!v.muted && v.duration && v.currentTime >= v.duration - 1) revelar(true);
+  });
+  v.addEventListener("ended", () => revelar(true));
+  v.addEventListener("error", () => revelar(false));
+  setTimeout(() => revelar(false), 40000);
   addEventListener("scroll", () => { if (document.querySelector(".price-card").getBoundingClientRect().bottom >= 0) { barra.classList.remove("on"); } }, { passive: true });
 </script>
 </body>

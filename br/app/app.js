@@ -1,4 +1,4 @@
-/* App Colheita Abençoada — assinatura mensal (Payt) · estrutura do Ela Ora (Milena Peclat), sem IA.
+/* App Colheita Abençoada — acesso pago pela Payt (30 dias por pagamento; mensal quando a Payt liberar planos) · estrutura do Ela Ora (Milena Peclat), sem IA.
    Fluxo do método dela: entrar (e-mail da assinatura) → quiz → "preparando" → diagnóstico → app com abas.
    Abas: Hoje · Jornada (30 dias + Ano de Colheita, 1 dia liberado por dia) · Colheita (pedidos) · Orar (30 orações) · Bíblia.
    Dados só no aparelho (localStorage). O Worker colheita-app só responde se o e-mail tem assinatura ativa. */
@@ -14,7 +14,7 @@
   // ---------- dados ----------
   const PADRAO = () => ({ conta: null, quizFeito: false, qi: 0, resp: {}, perfil: { nome: "", letra: "normal", horario: "manha" },
     plano: { feitos: {}, escritos: {}, passos: {}, checkins: {}, carta: "" }, ano: { inicio: null, feitos: {}, escritos: {} },
-    momentos: [], pedidos: [], aba: "hoje", lembrete: null, instalarFechado: false, biblia: null });
+    momentos: [], pedidos: [], aba: "hoje", lembrete: null, lembreteHoras: false, horas: {}, instalarFechado: false, biblia: null });
   let D;
   try { D = Object.assign(PADRAO(), JSON.parse(localStorage.getItem(CHAVE) || "{}")); } catch { D = PADRAO(); }
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(D)); } catch {} };
@@ -134,15 +134,30 @@
   }
   const tema = (id) => C.temas.find((t) => t.id === id);
 
+  // ---------- orações nas horas do dia (9h, 12h, 15h, 21h; uma oração por dia da semana) ----------
+  const H = C.horas || [];
+  const DIAS_SEM = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  const horaDoMomento = () => { const h = new Date().getHours(); let i = -1; H.forEach((x, j) => { if (h >= x.h) i = j; }); return i; }; // -1 = antes da 1ª
+  const horasFeitas = () => (D.horas && D.horas[hojeK()]) || [];
+  const pilulasHoras = (ativa, troca) => `<div class="hora-linha">${H.map((x, j) => { const ok = horasFeitas().includes(x.h); return `<button class="pill hora-pill ${ok ? "ok" : j === ativa ? "on" : ""}" data-a="hora" data-i="${j}" ${troca ? 'data-troca="1"' : ""} aria-label="Oração das ${x.h}h${ok ? ", feita" : ""}">${ok ? "✓" : x.emo} ${x.h}h</button>`; }).join("")}</div>`;
+  function cardHoras() {
+    if (!H.length) return "";
+    const i = horaDoMomento(), feitas = horasFeitas(); let corpo;
+    if (i < 0) corpo = `<p class="sub">A primeira oração chega às ${H[0].h}h, no ${H[0].nome.toLowerCase()}.</p><button class="btn sec" data-a="hora" data-i="0">Ler a oração das ${H[0].h}h</button>`;
+    else if (!feitas.includes(H[i].h)) corpo = `<h3>${H[i].emo} ${H[i].h}h · ${esc(H[i].tema)}</h3><button class="btn" data-a="hora" data-i="${i}">Orar a oração das ${H[i].h}h</button>`;
+    else { const prox = H[i + 1]; corpo = `<p class="sub">✅ Oração das ${H[i].h}h feita.${prox ? ` A próxima é às ${prox.h}h (${prox.nome.toLowerCase()}).` : " Você orou nas horas de hoje. Amanhã tem mais."}</p>`; }
+    return `<div class="card horas"><span class="rotulo">🕘 Orações nas horas do dia</span>${pilulasHoras(i, false)}${corpo}${!D.lembreteHoras ? `<button class="link" data-a="lembreteHoras">⏰ Receber o aviso nos ${H.length} horários</button>` : ""}</div>`;
+  }
+
   // ---------- telas: entrar / assinatura ----------
   function telaEntrar(msg) {
     raiz.innerHTML = `<div class="tela sem-abas"><div class="capa-topo" style="background-image:url(img/jesus.jpg)"></div>
       <span class="rotulo centro">App Colheita Abençoada</span><h1 class="centro">Seu momento com Deus, todo dia</h1>
-      <p class="sub centro">Entre com o e-mail que você usou na compra da assinatura.</p>
+      <p class="sub centro">Entre com o e-mail que você usou na compra do app.</p>
       <form data-form="entrar"><div class="campo"><label for="em">Seu e-mail</label><input id="em" type="email" inputmode="email" autocomplete="email" required placeholder="seuemail@exemplo.com" value="${esc(D.conta?.email || "")}"></div>
       <button class="btn" type="submit">Entrar</button></form>
       <p class="sub centro" data-msg style="margin-top:.8rem">${msg || ""}</p>
-      ${A.checkout ? `<hr><p class="sub centro">Ainda não assina?</p><a class="btn sec" href="${esc(A.checkout)}">Assinar por ${A.preco} ${A.periodo}</a>` : ""}
+      ${A.checkout ? `<hr><p class="sub centro">Ainda não tem o app?</p><a class="btn sec" href="${esc(A.checkout)}">Liberar o app · ${A.preco} ${A.periodo}</a>` : ""}
       <a class="link" href="${zap()}" target="_blank" rel="noopener">Não consegue entrar? Fale com a gente no WhatsApp</a></div>`;
   }
   async function entrar(email) {
@@ -153,7 +168,7 @@
     b.disabled = false; b.textContent = "Entrar";
     if (r.erro) { m.textContent = "Sem conexão com a internet. Confira o Wi-Fi ou os dados móveis e tente de novo."; return; }
     if (!r.ok) {
-      m.innerHTML = r.motivo === "inativa" ? "A assinatura deste e-mail não está ativa no momento." : "Não achamos uma assinatura com este e-mail. Confira se é o mesmo e-mail da compra (às vezes tem uma letra diferente).<br>Se você acabou de pagar, espere 2 minutinhos e tente de novo.";
+      m.innerHTML = r.motivo === "inativa" ? "O acesso deste e-mail terminou. Renove para continuar." : "Não achamos uma compra com este e-mail. Confira se é o mesmo e-mail da compra (às vezes tem uma letra diferente).<br>Se você acabou de pagar, espere 2 minutinhos e tente de novo.";
       return;
     }
     const novo = !D.conta || D.conta.email !== email;
@@ -162,9 +177,9 @@
   }
   function telaInativa() {
     raiz.innerHTML = `<div class="tela sem-abas"><div class="capa-topo" style="background-image:url(img/jesus.jpg)"></div>
-      <h1 class="centro">A sua assinatura está pausada</h1>
-      <p class="sub centro">Não encontramos uma assinatura ativa para <b>${esc(D.conta.email)}</b>. O seu diário, os seus pedidos e a sua jornada continuam guardados neste celular.</p>
-      ${A.checkout ? `<a class="btn pulsa" href="${esc(A.checkout)}">Voltar a assinar · ${A.preco} ${A.periodo}</a>` : ""}
+      <h1 class="centro">O seu acesso terminou</h1>
+      <p class="sub centro">O período do app para <b>${esc(D.conta.email)}</b> acabou. O seu diário, os seus pedidos e a sua jornada continuam guardados neste celular. Renove com o mesmo e-mail e tudo volta do ponto onde parou.</p>
+      ${A.checkout ? `<a class="btn pulsa" href="${esc(A.checkout)}">Renovar por mais 30 dias · ${A.preco}</a>` : ""}
       <button class="btn sec" data-a="reconferir">Já paguei · conferir de novo</button>
       <button class="link" data-a="sair">Entrar com outro e-mail</button>
       <a class="link" href="${zap()}" target="_blank" rel="noopener">Falar com o suporte no WhatsApp</a></div>`;
@@ -238,6 +253,11 @@
   }
 
   // ---------- aba Hoje ----------
+  function cardRenovar() {
+    if (!A.checkout || !D.conta || D.conta.demo) return "";
+    const restam = Math.ceil((D.conta.ate - Date.now()) / DIA); if (restam > 5) return "";
+    return `<div class="card dourado"><span class="rotulo">⏳ O seu acesso termina em ${restam <= 1 ? "1 dia" : restam + " dias"}</span><p class="sub">Renove para continuar com as orações das horas, a jornada e os seus pedidos. Use o mesmo e-mail (<b>${esc(D.conta.email)}</b>) e nada do que você escreveu se perde.</p><a class="btn" href="${esc(A.checkout)}">Renovar por mais 30 dias · ${A.preco}</a></div>`;
+  }
   function saudacao() { const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
   function abaHoje() {
     const m = momentoDeHoje(); const seq = sequencia(); const v = C.versos[(Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / DIA)) % C.versos.length];
@@ -254,6 +274,8 @@
     return cab(nome() ? esc(nome()) : "Seu dia com Deus", saudacao())
       + `<div class="card"><div class="linha" style="justify-content:space-between"><b>🔥 ${seq} ${seq === 1 ? "dia seguido" : "dias seguidos"}</b><span class="sub">${seq ? "Não deixe a chama apagar" : "Comece hoje a sua sequência"}</span></div><div class="semana">${dots}</div></div>`
       + `<div class="hero" style="background-image:url(img/jesus-faixa.jpg)"><div class="dentro">${heroTxt}</div></div>`
+      + cardHoras()
+      + cardRenovar()
       + `<div class="card"><span class="rotulo">Versículo do dia</span><p class="versiculo">“${esc(v.t)}”</p><span class="ref">${esc(v.r)}</span><div class="linha" style="margin-top:.7rem"><button class="pill" data-a="compartilharV">📤 Mandar no status</button>${ouvirBtn(v.t + ". " + v.r)}</div></div>`
       + `<div class="card"><span class="rotulo">Minha Colheita</span><p>🌱 <b>${plantadas.length}</b> ${plantadas.length === 1 ? "pedido plantado" : "pedidos plantados"} · 🌾 <b>${colhidas.length}</b> ${colhidas.length === 1 ? "colhido" : "colhidos"}</p>${plantadas.length ? `<button class="btn sec" data-a="regar" data-i="0">💧 Regar meus pedidos com oração</button>` : `<button class="btn sec" data-a="plantar">🌱 Plantar o meu primeiro pedido</button>`}</div>`
       + `<div class="card"><span class="rotulo">Oração para agora · ${ot.emo} ${esc(ot.nome)}</span><h3>${esc(oo.titulo)}</h3><button class="btn sec" data-a="oracao" data-t="${ot.id}" data-i="${op.i}">Orar agora</button></div>`
@@ -307,6 +329,17 @@
       ${t.oracoes[i + 1] ? `<button class="link" data-a="oracao" data-t="${id}" data-i="${i + 1}" data-troca="1">Outra oração deste tema ›</button>` : ""}
       <p class="mini">${esc(C.fonte)}</p>`;
   }
+  function telaHora(j) {
+    const x = H[j], o = x.oracoes[new Date().getDay()], txt = comNome(o.oracao), feita = horasFeitas().includes(x.h);
+    return cabVoltar("🕘 Orações nas horas do dia") + `<span class="rotulo">${x.emo} ${x.h}h · ${esc(x.nome)}</span><h1>${esc(x.tema)}</h1>
+      <p class="sub">Oração de ${DIAS_SEM[new Date().getDay()]}. Pare um minutinho, respire fundo e ore comigo.</p>
+      <div class="card dourado"><span class="rotulo">📜 Palavra</span><p class="versiculo">“${esc(o.verso)}”</p><span class="ref">${esc(o.ref)}</span></div>
+      <div class="card"><span class="rotulo">🙏 Ore comigo</span><p class="oracao">${esc(txt)}</p>${ouvirBtn(txt)}</div>
+      ${feita ? `<p class="sub centro">✅ Você já orou a oração das ${x.h}h hoje.</p>` : `<button class="btn pulsa" data-a="horaAmem" data-i="${j}">🙏 Amém</button>`}
+      <span class="rotulo" style="margin-top:1rem">As orações de hoje</span>${pilulasHoras(j, true)}
+      ${!D.lembreteHoras ? `<button class="btn sec" data-a="lembreteHoras">⏰ Receber o aviso nos ${H.length} horários</button>` : ""}
+      <p class="mini">${esc(C.fonte)}</p>`;
+  }
   function telaTema(id) {
     const t = tema(id);
     return cabVoltar("Orar agora") + `<div style="font-size:2.6rem">${t.emo}</div><h1>${esc(t.nome)}</h1>
@@ -336,7 +369,7 @@
     const m = C.ano[mi]; let de = 1; for (let j = 0; j < mi; j++) de += C.ano[j].dias.length; const lib = anoLiberado();
     return cabVoltar("Ano de Colheita") + `<span class="rotulo">${m.n <= 12 ? "Mês " + m.n : "Final do ano"}</span><h1>${esc(m.tema)}</h1><p class="texto">${esc(m.intro)}</p>
       <div class="grade-dias">${m.dias.map((_, j) => { const k = de + j, tr = !D.ano.inicio || k > lib; return `<button class="dia ${D.ano.feitos[k] ? "feito" : ""} ${tr ? "trancado" : ""}" ${tr ? "disabled" : `data-a="anoDia" data-k="${k}"`} aria-label="Dia ${k}">${tr ? "🔒" : D.ano.feitos[k] ? "✓" : j + 1}<small>${tr ? "" : "dia " + k}</small></button>`; }).join("")}</div>
-      <p class="sub">Um dia novo é liberado a cada dia da sua assinatura.</p>`;
+      <p class="sub">Um dia novo é liberado a cada dia.</p>`;
   }
   function telaDiario() {
     const itens = [];
@@ -374,7 +407,7 @@
   }
 
   // ---------- aba Orar ----------
-  const abaOrar = () => cab("Orar agora") + `<p class="sub">Escolha o que está no seu coração. São ${C.temas.reduce((s, t) => s + t.oracoes.length, 0)} orações para os momentos da vida, com o seu nome.</p>
+  const abaOrar = () => cab("Orar agora") + cardHoras() + `<p class="sub">Escolha o que está no seu coração. São ${C.temas.reduce((s, t) => s + t.oracoes.length, 0)} orações para os momentos da vida, com o seu nome.</p>
     <div class="grade2">${C.temas.map((t) => `<button class="tema" data-a="tema" data-t="${t.id}"><span class="em">${t.emo}</span><b>${esc(t.nome)}</b><small>${t.oracoes.length} orações</small></button>`).join("")}</div>`;
 
   // ---------- aba Bíblia ----------
@@ -416,12 +449,14 @@
     return cabVoltar("Ajustes") + `<h1>Ajustes</h1>
       <div class="card"><div class="campo"><label for="nm">Seu nome (vai nas orações)</label><input id="nm" data-salvar="perfil.nome" value="${esc(D.perfil.nome)}" placeholder="Seu primeiro nome"></div></div>
       <div class="card"><span class="rotulo">Tamanho da letra</span><div class="linha">${[["normal", "Normal"], ["grande", "Grande"], ["enorme", "Bem grande"]].map(([v, t]) => `<button class="pill ${D.perfil.letra === v ? "on" : ""}" data-a="letra" data-v="${v}">${t}</button>`).join("")}</div></div>
+      <div class="card"><span class="rotulo">🕘 Orações nas horas do dia</span><p class="sub">Aviso na agenda do celular às ${H.map((x) => x.h + "h").join(", ")}.</p><button class="btn sec" data-a="lembreteHoras">Colocar os ${H.length} avisos na agenda</button></div>
       <div class="card"><span class="rotulo">⏰ Lembrete diário</span><div class="linha" style="margin-bottom:.6rem">${[["manha", "🌅 7h"], ["tarde", "☀️ 14h"], ["noite", "🌙 20h"]].map(([v, t]) => `<button class="pill ${D.perfil.horario === v ? "on" : ""}" data-a="horario" data-v="${v}">${t}</button>`).join("")}</div><button class="btn sec" data-a="lembrete">Colocar o lembrete na agenda</button></div>
-      <div class="card"><span class="rotulo">Assinatura</span><p>${c.demo ? "Modo demonstração (só neste computador)." : `Conta: <b>${esc(c.email || "")}</b><br>Ativa até: <b>${ate}</b> (renova sozinha todo mês).`}</p>
-        <p class="sub"><b>Como cancelar:</b> fale com o suporte pelo WhatsApp ou pelo e-mail abaixo e a gente cancela. O acesso continua até o fim do mês que já foi pago. Garantia de 7 dias na primeira compra.</p>
-        <button class="btn sec" data-a="reconferir">Atualizar a assinatura</button><button class="link" data-a="sair">Sair desta conta</button></div>
+      <div class="card"><span class="rotulo">Seu acesso</span><p>${c.demo ? "Modo demonstração (só neste computador)." : `Conta: <b>${esc(c.email || "")}</b><br>Liberado até: <b>${ate}</b>.`}</p>
+        <p class="sub">O app é liberado por 30 dias a cada pagamento. Não tem cobrança automática: quando o prazo estiver no fim, o app avisa e você renova se quiser, com o mesmo e-mail. Garantia de 7 dias na primeira compra.</p>
+        ${A.checkout && !c.demo ? `<a class="btn sec" href="${esc(A.checkout)}">Renovar por mais 30 dias · ${A.preco}</a>` : ""}
+        <button class="btn sec" data-a="reconferir">Atualizar o meu acesso</button><button class="link" data-a="sair">Sair desta conta</button></div>
       <div class="card"><span class="rotulo">Suporte</span><p><a href="${zap()}" target="_blank" rel="noopener">💬 WhatsApp: (11) 97016-2385</a><br><a href="mailto:${C.suporte.email}">✉️ ${C.suporte.email}</a></p></div>
-      <div class="card"><span class="rotulo">Seus dados</span><p class="sub">O seu diário, os seus pedidos e as suas anotações ficam só neste celular. Nada disso vai para a internet. O app só confere o e-mail da assinatura.</p>
+      <div class="card"><span class="rotulo">Seus dados</span><p class="sub">O seu diário, os seus pedidos e as suas anotações ficam só neste celular. Nada disso vai para a internet. O app só confere o e-mail da compra.</p>
         <button class="btn sec" data-a="baixar">⬇️ Baixar uma cópia do meu diário</button><button class="btn sec" data-a="recomecar">↺ Recomeçar a jornada de 30 dias</button><button class="link" data-a="apagar" style="color:var(--alerta)">Apagar tudo deste celular</button></div>
       <p class="mini">Colheita Abençoada · versão ${C.versao}<br>${esc(C.fonte)}</p>`;
   }
@@ -436,6 +471,21 @@
     const d = new Date(); const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; const agora = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Colheita Abencoada//App//PT", "BEGIN:VEVENT", "UID:colheita-" + uid() + "@app", "DTSTAMP:" + agora, `DTSTART:${ymd}T${pad(hora)}0000`, "DURATION:PT15M", "RRULE:FREQ=DAILY", "SUMMARY:🙏 Meu momento com Deus", "DESCRIPTION:Abra o app Colheita Abençoada: " + location.origin + location.pathname, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Meu momento com Deus", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "lembrete-colheita.ics"; a.click();
+  }
+  function lembreteHoras() {
+    const d = new Date(); const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; const url = location.origin + location.pathname;
+    const g = (x) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${x.emo} Oração das ${x.h}h`)}&details=${encodeURIComponent(`${x.tema}. Abra o app Colheita Abençoada: ${url}`)}&dates=${ymd}T${pad(x.h)}0000/${ymd}T${pad(x.h)}0500&ctz=America/Sao_Paulo&recur=${encodeURIComponent("RRULE:FREQ=DAILY")}`;
+    folha(`<h2>⏰ Aviso nas horas do dia</h2><p class="sub">O celular avisa às ${H.map((x) => x.h + "h").join(", ")}, mesmo com o app fechado.</p>
+      <span class="rotulo">No Android (Agenda do Google): toque em cada horário e salve</span><div class="linha" style="margin-bottom:.8rem">${H.map((x) => `<a class="pill" href="${g(x)}" target="_blank" rel="noopener">${x.emo} ${x.h}h</a>`).join("")}</div>
+      <span class="rotulo">No iPhone: um arquivo com os ${H.length} avisos</span><button class="btn sec" data-a="icsHoras">Colocar no Calendário do iPhone</button>
+      <button class="btn" data-a="lembreteHorasFeito">Pronto, já coloquei</button><button class="link" data-a="fecharFolha">Agora não</button>`);
+  }
+  function baixarIcsHoras() {
+    const d = new Date(); const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; const agora = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; const url = location.origin + location.pathname;
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Colheita Abencoada//App//PT"];
+    H.forEach((x) => L.push("BEGIN:VEVENT", `UID:colheita-hora${x.h}-${uid()}@app`, "DTSTAMP:" + agora, `DTSTART:${ymd}T${pad(x.h)}0000`, "DURATION:PT5M", "RRULE:FREQ=DAILY", `SUMMARY:${x.emo} Oração das ${x.h}h`, `DESCRIPTION:${x.tema}. Abra o app Colheita Abençoada: ${url}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:Oração das ${x.h}h`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"));
+    L.push("END:VCALENDAR");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" })); a.download = "oracoes-nas-horas.ics"; a.click();
   }
   function baixarDiario() {
     const L = [`MEU DIÁRIO · COLHEITA ABENÇOADA`, `Salvo em ${new Date().toLocaleDateString("pt-BR")}`, ""];
@@ -458,7 +508,7 @@
     if (!D.quizFeito) return quiz();
     const v = vistas[vistas.length - 1];
     if (v) {
-      const html = v.t === "dia" ? telaDia(v.n) : v.t === "anoDia" ? telaAnoDia(v.k) : v.t === "fim30" ? telaFim30() : v.t === "oracao" ? telaOracao(v.id, v.i) : v.t === "tema" ? telaTema(v.id)
+      const html = v.t === "dia" ? telaDia(v.n) : v.t === "anoDia" ? telaAnoDia(v.k) : v.t === "fim30" ? telaFim30() : v.t === "oracao" ? telaOracao(v.id, v.i) : v.t === "hora" ? telaHora(v.i) : v.t === "tema" ? telaTema(v.id)
         : v.t === "mes" ? telaMes(v.m) : v.t === "diario" ? telaDiario() : v.t === "regar" ? telaRegar(v.i) : telaAjustes();
       raiz.innerHTML = `<div class="tela sem-abas">${html}</div>`; return;
     }
@@ -496,7 +546,7 @@
         D.resp[q.id] = ds.v; if (q.id === "letra") { D.perfil.letra = ds.v; aplicarLetra(); } el.classList.add("on"); salvar(); return setTimeout(() => { D.qi++; salvar(); quiz(); }, 220); }
       case "q-fim": return terminarQuiz();
       // assinatura
-      case "reconferir": { el.disabled = true; el.textContent = "Conferindo…"; await reconferir(true); if (situacao() === "inativa") { render(); aviso("Ainda não encontramos o pagamento. Se acabou de pagar, espere 2 minutinhos."); } else { aviso("Assinatura ativa ✓"); render(); } return; }
+      case "reconferir": { el.disabled = true; el.textContent = "Conferindo…"; await reconferir(true); if (situacao() === "inativa") { render(); aviso("Ainda não encontramos o pagamento. Se acabou de pagar, espere 2 minutinhos."); } else { aviso("Acesso ativo ✓"); render(); } return; }
       case "sair": D.conta = null; salvar(); vistas = []; return render();
       // leitura
       case "dia": return ds.troca ? trocarVista({ t: "dia", n: +ds.n }) : abrir({ t: "dia", n: +ds.n });
@@ -511,6 +561,13 @@
       // orar
       case "tema": return abrir({ t: "tema", id: ds.t });
       case "oracao": return ds.troca ? trocarVista({ t: "oracao", id: ds.t, i: +ds.i }) : abrir({ t: "oracao", id: ds.t, i: +ds.i });
+      case "hora": return ds.troca ? trocarVista({ t: "hora", i: +ds.i }) : abrir({ t: "hora", i: +ds.i });
+      case "horaAmem": { const x = H[+ds.i], k = hojeK(); D.horas = D.horas || {}; const arr = D.horas[k] || []; if (!arr.includes(x.h)) arr.push(x.h); D.horas[k] = arr;
+        Object.keys(D.horas).forEach((q) => { if (diasEntre(q, k) > 60) delete D.horas[q]; }); marcaMomento(); confete();
+        const prox = H.find((y) => y.h > x.h && !arr.includes(y.h)); aviso(prox ? `Amém 🙏 A próxima oração é às ${prox.h}h` : "Amém 🙏 Você orou nas horas de hoje"); return render(); }
+      case "lembreteHoras": return lembreteHoras();
+      case "icsHoras": baixarIcsHoras(); D.lembreteHoras = true; salvar(); aviso("Abra o arquivo baixado para colocar os avisos na agenda"); return;
+      case "lembreteHorasFeito": D.lembreteHoras = true; salvar(); fecharFolha(); aviso("Avisos guardados ⏰"); return render();
       case "amem": marcaMomento(); confete(); return aviso("Amém 🙏 Seu momento com Deus de hoje está marcado.");
       case "compartilharV": { const v = C.versos[(Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / DIA)) % C.versos.length]; return compartilhar({ rotulo: "Versículo do dia", texto: v.t, ref: v.r, arquivo: "versiculo-do-dia.jpg" }); }
       case "compartilharO": { const o = tema(ds.t).oracoes[+ds.i]; return compartilhar({ rotulo: "Palavra para hoje", texto: o.verso, ref: o.ref, arquivo: "palavra-para-hoje.jpg" }); }
@@ -544,7 +601,7 @@
       case "baixar": return baixarDiario();
       case "recomecar": return folha(`<h2>Recomeçar a jornada?</h2><p class="sub">Os 30 dias voltam a ficar sem marcação. O que você escreveu continua guardado no diário.</p><button class="btn" data-a="recomecarSim">Sim, recomeçar do Dia 1</button><button class="link" data-a="fecharFolha">Cancelar</button>`);
       case "recomecarSim": D.plano.feitos = {}; D.plano.passos = {}; salvar(); fecharFolha(); aviso("Jornada recomeçada. Dia 1 liberado."); vistas = []; return render();
-      case "apagar": return folha(`<h2>Apagar tudo deste celular?</h2><p class="sub">Some o diário, os pedidos e a jornada deste aparelho. Isso não cancela a assinatura e não dá para desfazer.</p><button class="btn sec" style="border-color:var(--alerta);color:var(--alerta)" data-a="apagarSim">Apagar tudo</button><button class="link" data-a="fecharFolha">Cancelar</button>`);
+      case "apagar": return folha(`<h2>Apagar tudo deste celular?</h2><p class="sub">Some o diário, os pedidos e a jornada deste aparelho. Isso não mexe no seu acesso e não dá para desfazer.</p><button class="btn sec" style="border-color:var(--alerta);color:var(--alerta)" data-a="apagarSim">Apagar tudo</button><button class="link" data-a="fecharFolha">Cancelar</button>`);
       case "apagarSim": { const conta = D.conta; D = PADRAO(); D.conta = conta; salvar(); vistas = []; return render(); }
     }
   });
