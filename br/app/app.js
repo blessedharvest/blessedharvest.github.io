@@ -188,7 +188,7 @@
     const q = Q[i], v = D.resp[q.id];
     if (q.tipo === "info") {
       raiz.innerHTML = `<div class="tela sem-abas"><div class="capa-topo" style="background-image:url(img/jesus.jpg)"></div>
-        <span class="rotulo centro">Bem-vindo ao seu app</span><h1 class="centro">O seu Plano de Oração agora mora no seu celular</h1>
+        <span class="rotulo centro">Boas-vindas ao seu app</span><h1 class="centro">O seu Plano de Oração agora mora no seu celular</h1>
         <p class="sub centro">Responda 6 perguntas rápidas e o app prepara a sua jornada, o seu campo de pedidos e o seu ano de colheita.</p>
         <div class="rodape-fixo"><button class="btn pulsa" data-a="q-prox">Começar</button></div></div>`;
       return;
