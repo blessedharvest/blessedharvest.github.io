@@ -61,8 +61,8 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
 <main>
   <div class="ok"><span aria-hidden="true">✓</span><span><b>Pedido recebido.</b> O seu Plano de Oração chega no seu e-mail assim que o pagamento for confirmado.</span></div>
   <img class="logo" src="../logo.png" alt="A hora é agora">
-  <div class="steps" aria-label="Oferta 3 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
-  <span class="tag">OFERTA 3 DE 4 · SÓ NESTA PÁGINA</span>
+  <div class="steps" aria-label="Oferta 3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <span class="tag">ÚLTIMA OFERTA · SÓ NESTA PÁGINA</span>
   <h1>21 Dias de Jejum e Oração, inspirados no Jejum de Daniel</h1>
   <p class="lead">Um guia dia a dia para buscar a Deus com mais atenção: leitura, reflexão e oração para cada um dos 21 dias, e tudo explicado de um jeito simples.</p>
 
@@ -72,8 +72,8 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
     <p class="fmt">PDF com 31 páginas · para ler no celular ou imprimir</p>
     <p class="new">R$ 29,90</p>
     <p class="once">pagamento único · acesso imediato por e-mail</p>
-    <a class="btn" id="sim" href="../up4/">Sim, quero o guia de 21 dias – R$ 29,90</a>
-    <a class="no" id="nao" href="../up4/">Não quero agora</a>
+    <a class="btn" id="sim" href="../obrigado/">Sim, quero o guia de 21 dias – R$ 29,90</a>
+    <a class="no" id="nao" href="../obrigado/">Não quero agora, quero finalizar</a>
   </section>
   <p class="nota">Guia devocional. Quem tem algum problema de saúde, toma remédio contínuo, está grávida ou amamentando deve falar com o médico antes de jejuar.</p>
   <section class="card">
@@ -103,7 +103,7 @@ fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent'
 <script>
   // Checkout da Payt deste upsell. Vazio = ainda não criado: o "sim" leva pra próxima página.
   const CHECKOUT = "";
-  const PROXIMA = "../up4/";
+  const PROXIMA = "../obrigado/";
   const params = new URLSearchParams(location.search);
   ["name", "nome"].forEach(k => params.delete(k));
   const comParams = (base) => {
