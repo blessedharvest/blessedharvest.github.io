@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mais um passo — Colheita Abençoada</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="img/hoje.jpg">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/pt_BR/fbevents.js');
+fbq('init','2341936696595662');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Colheita Abencoada App',content_type:'product',currency:'BRL',value:97.00});
+</script>
+<style>
+  :root { --bg:#0b0a10; --gold:#e8c36a; --gold-hi:#f6dc94; --gold-lo:#c9952f; --text:#fff7e6; --muted:#cbbfa6;
+    --card:rgba(255,247,230,0.05); --line:rgba(232,195,106,0.35); --ok:#7fd39a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(120% 60% at 50% 0%, #2a2116 0%, var(--bg) 60%) fixed, var(--bg); color:var(--text);
+    font-family:Georgia, "Times New Roman", serif; line-height:1.5; }
+  main { max-width:520px; margin:0 auto; padding:18px max(18px, env(safe-area-inset-left)) 40px; text-align:center; }
+  .ok { display:flex; gap:10px; align-items:center; justify-content:center; margin:0 0 16px; padding:10px 12px; border:1px solid rgba(127,211,154,.5);
+    border-radius:12px; background:rgba(127,211,154,.08); font-size:14px; color:var(--text); text-align:left; }
+  .ok b { color:var(--ok); }
+  .logo { width:150px; max-width:50%; display:block; margin:0 auto 10px; }
+  .steps { display:flex; gap:6px; justify-content:center; margin:0 0 12px; }
+  .steps i { width:34px; height:5px; border-radius:3px; background:rgba(232,195,106,.25); }
+  .steps i.on { background:var(--gold); }
+  .tag { display:inline-block; margin:0 0 12px; padding:6px 14px; border:1px solid var(--gold); border-radius:999px; color:var(--gold);
+    font-size:12.5px; letter-spacing:.08em; font-weight:700; }
+  h1 { color:var(--gold); font-size:28px; line-height:1.22; margin:4px 0 12px; text-wrap:balance; }
+  .lead { font-size:17px; margin:0 0 18px; }
+  .price-card { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:18px 16px; margin:0 0 20px; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .capa { width:190px; max-width:60%; border-radius:6px; box-shadow:0 12px 30px rgba(0,0,0,.55); margin:0 auto 12px; display:block; }
+  .price-card h2 { font-size:20px; margin:0 0 2px; }
+  .fmt { color:var(--muted); font-size:14px; margin:0 0 8px; }
+  .new { color:var(--gold); font-size:44px; font-weight:700; line-height:1.1; margin:2px 0 2px; }
+  .once { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .btn { display:block; width:100%; margin:0 0 12px; padding:17px 12px; border-radius:12px; text-decoration:none; text-align:center; color:#1a1408;
+    font-weight:700; font-size:18px; background:linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); border-bottom:4px solid #a8781f;
+    box-shadow:0 8px 22px rgba(232,195,106,.22); animation:pulso 1.8s ease-in-out infinite; }
+  @keyframes pulso { 0%,100% { box-shadow:0 0 0 0 rgba(232,195,106,.5); } 50% { box-shadow:0 0 0 9px rgba(232,195,106,0); } }
+  @media (prefers-reduced-motion: reduce) { .btn { animation:none; } }
+  .btn:focus-visible, .no:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  .no { display:inline-block; color:var(--muted); font-size:14px; padding:8px 6px; text-decoration:underline; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:0 0 20px; text-align:left; }
+  .card h3 { color:var(--gold); font-size:18px; margin:0 0 10px; text-align:center; }
+  .inside { margin:0; padding-left:20px; } .inside li { margin:0 0 8px; }
+  .nota { color:var(--muted); font-size:13px; margin:-8px 0 18px; }
+  .verse { color:var(--muted); font-style:italic; font-size:15px; margin:0 0 20px; }
+  .guarantee { display:flex; gap:12px; align-items:flex-start; }
+  .seal { flex:none; width:52px; height:52px; border-radius:50%; border:2px solid var(--gold); color:var(--gold); display:grid; place-items:center;
+    font-weight:700; font-size:12px; line-height:1.05; text-align:center; }
+  .guarantee p { margin:0; color:var(--muted); font-size:15px; } .guarantee b { color:var(--text); }
+  footer { margin-top:22px; color:var(--muted); font-size:12px; }
+  footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; margin-bottom:10px; }
+  footer a { color:var(--muted); } footer div { margin-bottom:4px; }
+  @media (max-width:380px) { h1 { font-size:25px; } .new { font-size:38px; } .btn { font-size:16px; } }
+
+  .hero { position:relative; height:300px; overflow:hidden; margin:2px auto 0; }
+  .hero-cel { width:220px; max-width:62%; margin:0 auto; display:block; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:110px; background:linear-gradient(rgba(11,10,16,0), #0b0a10 92%); }
+  .cel { border-radius:30px; border:7px solid #241f2c; box-shadow:0 0 0 1px rgba(232,195,106,.35), 0 22px 50px rgba(0,0,0,.6); width:100%; display:block; background:#0d0b12; }
+  .carrossel { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 18px 10px; margin:0 -18px 6px; scrollbar-width:none; }
+  .carrossel::-webkit-scrollbar { display:none; }
+  .carrossel figure { flex:none; width:62%; max-width:250px; margin:0; scroll-snap-align:center; }
+  .carrossel figcaption { color:var(--text); font-size:15px; margin:12px 4px 0; line-height:1.35; }
+  .arraste { color:var(--muted); font-size:13px; margin:0 0 4px; }
+  .exemplo { color:var(--muted); font-size:12px; margin:0 0 22px; }
+  .icone-app { width:64px; height:64px; border-radius:16px; display:block; margin:0 auto 10px; box-shadow:0 8px 20px rgba(0,0,0,.5); }
+  .mes { color:var(--gold); font-size:22px; font-weight:700; }
+  .compara { width:100%; border-collapse:separate; border-spacing:0 8px; font-size:15px; }
+  .compara th { font-size:13px; letter-spacing:.06em; color:var(--muted); font-weight:700; padding:0 6px 2px; text-align:left; }
+  .compara th:last-child { color:var(--gold); }
+  .compara td { vertical-align:top; padding:10px 8px; background:rgba(255,247,230,.03); line-height:1.35; }
+  .compara td:first-child { color:var(--muted); border-radius:10px 0 0 10px; width:44%; }
+  .compara td:last-child { border-radius:0 10px 10px 0; background:rgba(232,195,106,.09); }
+  .compara td:first-child::before { content:"✗ "; color:#e48b7a; }
+  .compara td:last-child::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .lista { list-style:none; margin:0; padding:0; } .lista li { display:flex; gap:12px; margin:0 0 12px; }
+  .lista .emo { flex:none; font-size:22px; line-height:1.2; } .lista b { color:var(--gold); }
+  ol.passos { text-align:left; margin:0; padding-left:22px; } ol.passos li { margin:0 0 10px; }
+  details { border-top:1px solid var(--line); padding:12px 2px; } details:first-of-type { border-top:0; }
+  summary { cursor:pointer; font-weight:700; list-style:none; position:relative; padding-right:26px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:2px; top:-2px; color:var(--gold); font-size:22px; }
+  details[open] summary::after { content:"−"; }
+  details p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .barra { position:fixed; left:0; right:0; bottom:0; z-index:20; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(11,10,16,.94); border-top:1px solid var(--line); transform:translateY(110%); transition:transform .25s; }
+  .barra.on { transform:none; } .barra .btn { margin:0 auto; max-width:520px; animation:none; font-size:17px; padding:15px 12px; }
+  body { padding-bottom:84px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ok"><span aria-hidden="true">✓</span><span><b>Pedido recebido.</b> O seu Plano de Oração chega no seu e-mail assim que o pagamento for confirmado.</span></div>
+  <img class="logo" src="../logo.png" alt="A hora é agora">
+  <span class="tag">SÓ PARA QUEM ACABOU DE GARANTIR O PLANO</span>
+  <h1>O PDF você abre quando lembra. O App te lembra todo dia.</h1>
+  <p class="lead">O App Colheita Abençoada coloca o seu Plano de Oração dentro do celular: avisa na hora que você escolher, chama você pelo nome em cada oração e guarda cada pedido até a resposta chegar.</p>
+  <div class="hero"><img class="cel hero-cel" src="img/hoje.jpg" alt="Tela inicial do App Colheita Abençoada" width="540" height="1169"></div>
+
+  <section class="price-card">
+    <img class="icone-app" src="img/icone.png" alt="" width="64" height="64">
+    <h2>App Colheita Abençoada</h2>
+    <p class="fmt">No celular Android e no iPhone · não precisa de loja de aplicativos</p>
+    <p class="new">R$ 97<span class="mes">/mês</span></p>
+    <p class="once">assinatura mensal · cancele quando quiser · 7 dias de garantia</p>
+    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97/mês</a>
+    <a class="no nao" href="../obrigado/">Não, quero ficar só com o PDF</a>
+  </section>
+
+  <section class="card">
+    <h3>O que muda com o App</h3>
+    <table class="compara"><thead><tr><th>SÓ O PDF</th><th>COM O APP</th></tr></thead><tbody><tr><td>Você precisa lembrar de abrir</td><td>Ele te lembra todo dia, na hora que você escolher</td></tr><tr><td>O mesmo texto pra todo mundo</td><td>Cada oração com o seu nome</td></tr><tr><td>Acaba no Dia 30</td><td>Mais 365 dias, um novo a cada dia</td></tr><tr><td>Pedidos esquecidos no papel</td><td>Cada pedido plantado, regado e colhido</td></tr><tr><td>Letra do tamanho do PDF</td><td>Letra grande e botão Ouvir em tudo</td></tr></tbody></table>
+  </section>
+
+  <h3 style="color:var(--gold);font-size:20px;margin:6px 0 4px">Veja por dentro</h3>
+  <p class="arraste">arraste para o lado ›</p>
+  <div class="carrossel"><figure><img class="cel" src="img/hoje.jpg" alt="Tela do app: Todo dia, a oração do dia esperando por você" width="540" height="1169" loading="eager"><figcaption>Todo dia, a oração do dia esperando por você</figcaption></figure><figure><img class="cel" src="img/oracao-com-nome.jpg" alt="Tela do app: Orações com o seu nome, pra ler ou ouvir" width="540" height="1169" loading="eager"><figcaption>Orações com o seu nome, pra ler ou ouvir</figcaption></figure><figure><img class="cel" src="img/colheita.jpg" alt="Tela do app: Plante cada pedido e veja as respostas chegando" width="540" height="1169" loading="lazy"><figcaption>Plante cada pedido e veja as respostas chegando</figcaption></figure><figure><img class="cel" src="img/orar.jpg" alt="Tela do app: 30 orações pra cada momento da vida" width="540" height="1169" loading="lazy"><figcaption>30 orações pra cada momento da vida</figcaption></figure><figure><img class="cel" src="img/biblia.jpg" alt="Tela do app: A Bíblia inteira, com letra grande e áudio" width="540" height="1169" loading="lazy"><figcaption>A Bíblia inteira, com letra grande e áudio</figcaption></figure><figure><img class="cel" src="img/jornada.jpg" alt="Tela do app: Os 30 dias marcados, um por um" width="540" height="1169" loading="lazy"><figcaption>Os 30 dias marcados, um por um</figcaption></figure><figure><img class="cel" src="img/ano.jpg" alt="Tela do app: Mais 365 dias: um novo liberado a cada dia" width="540" height="1169" loading="lazy"><figcaption>Mais 365 dias: um novo liberado a cada dia</figcaption></figure></div>
+  <p class="exemplo">Telas reais do app. Nome e pedidos de exemplo.</p>
+
+  <section class="card">
+    <h3>Tudo o que vem no App</h3>
+    <ul class="lista"><li><span class="emo" aria-hidden="true">🌅</span><span><b>Hoje:</b> abriu o app, a oração do dia já está pronta, com o versículo do dia</span></li><li><span class="emo" aria-hidden="true">🔥</span><span><b>Sequência de dias:</b> você vê a chama crescer e não deixa a oração parar</span></li><li><span class="emo" aria-hidden="true">🌾</span><span><b>Jornada de 30 dias + Ano de Colheita:</b> o plano que você comprou e mais 365 dias, com um tema por mês</span></li><li><span class="emo" aria-hidden="true">🌱</span><span><b>Minha Colheita:</b> plante cada pedido, regue com oração e registre quando Deus responder</span></li><li><span class="emo" aria-hidden="true">🙏</span><span><b>Orar agora:</b> 30 orações para 15 momentos: ansiedade, medo, noite sem sono, família, filhos, saúde, trabalho, aperto financeiro, luto e mais</span></li><li><span class="emo" aria-hidden="true">📖</span><span><b>Bíblia completa em português:</b> procure "Salmos 23" e ela abre na hora</span></li><li><span class="emo" aria-hidden="true">🔊</span><span><b>Botão Ouvir e letra grande:</b> o app lê em voz alta, e a letra tem 3 tamanhos</span></li><li><span class="emo" aria-hidden="true">⏰</span><span><b>Lembrete diário:</b> na sua agenda, no horário que você escolher</span></li><li><span class="emo" aria-hidden="true">📲</span><span><b>Versículo no status:</b> a imagem fica pronta pra mandar no WhatsApp</span></li><li><span class="emo" aria-hidden="true">📓</span><span><b>Meu diário:</b> tudo o que você escreveu fica guardado no seu celular</span></li></ul>
+  </section>
+
+  <section class="card">
+    <h3>Como funciona</h3>
+    <ol class="passos">
+      <li>Toque no botão dourado e confirme a assinatura.</li>
+      <li>O link do App chega no seu e-mail, junto com o seu Plano de Oração.</li>
+      <li>Abra no celular, entre com o seu e-mail e coloque o App na tela inicial. Pronto.</li>
+    </ol>
+  </section>
+
+  <section class="card guarantee">
+    <div class="seal">7 DIAS<br>✓</div>
+    <p><b>Garantia de 7 dias.</b> Se não for pra você, peça em até 7 dias pelo WhatsApp ou e-mail e devolvemos 100% do primeiro pagamento. <a href="../reembolso.html" style="color:var(--gold)">Política de reembolso</a></p>
+  </section>
+
+  <section class="card">
+    <h3>Perguntas</h3>
+    <details><summary>Preciso baixar na Play Store ou na App Store?</summary><p>Não. O app abre pelo link que chega no seu e-mail e fica na tela inicial do celular, como qualquer aplicativo. Funciona no Android e no iPhone.</p></details><details><summary>Como é a cobrança?</summary><p>R$ 97 por mês, cobrados automaticamente todo mês até você cancelar. Não tem fidelidade nem multa.</p></details><details><summary>Como eu cancelo?</summary><p>É só chamar o suporte no WhatsApp (11) 97016-2385 ou pelo e-mail workempresas.org@gmail.com. O acesso continua até o fim do mês que você já pagou.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu dentro desse prazo, devolvemos 100% do primeiro pagamento.</p></details><details><summary>Já comprei a Colheita do Ano Inteiro. Vale a pena?</summary><p>Vale. O PDF é o texto. No app, os 365 dias chegam um por dia, com lembrete, áudio, orações com o seu nome e o campo dos seus pedidos.</p></details><details><summary>Não tenho jeito com celular. Consigo usar?</summary><p>Consegue. Os botões são grandes, a letra aumenta e o botão Ouvir lê tudo em voz alta. Se travar em alguma coisa, o suporte ajuda no WhatsApp.</p></details><details><summary>Alguém vê o que eu escrevo?</summary><p>Não. Os seus pedidos, o seu diário e as suas anotações ficam guardados no seu próprio celular.</p></details>
+  </section>
+
+  <section class="price-card">
+    <img class="icone-app" src="img/icone.png" alt="" width="64" height="64">
+    <h2>App Colheita Abençoada</h2>
+    <p class="fmt">No celular Android e no iPhone · não precisa de loja de aplicativos</p>
+    <p class="new">R$ 97<span class="mes">/mês</span></p>
+    <p class="once">assinatura mensal · cancele quando quiser · 7 dias de garantia</p>
+    <a class="btn sim" href="../obrigado/">Sim, quero o App – R$ 97/mês</a>
+    <a class="no nao" href="../obrigado/">Não, quero ficar só com o PDF</a>
+  </section>
+
+  <p class="verse">"Elas se renovam a cada manhã. Grande é a sua fidelidade." (Lamentações 3:23)</p>
+
+  <footer>
+    <nav>
+      <a href="../termos.html">Termos de Uso</a>
+      <a href="../privacidade.html">Política de Privacidade</a>
+      <a href="../reembolso.html">Política de Reembolso</a>
+      <a href="mailto:workempresas.org@gmail.com">Suporte</a>
+    </nav>
+    <div>Colheita Abençoada · Suporte: workempresas.org@gmail.com · <span style="white-space:nowrap">WhatsApp (11) 97016-2385</span></div>
+    <div>Produto digital entregue por e-mail após a compra. Pagamento processado com segurança pela Payt.</div>
+    <div>Conteúdo devocional e inspiracional. Os resultados variam de pessoa para pessoa. Isto não é aconselhamento financeiro, médico ou profissional.</div>
+  </footer>
+</main>
+<div class="barra" id="barra" aria-hidden="true"><a class="btn sim" href="../obrigado/" tabindex="-1">Sim, quero o App – R$ 97/mês</a></div>
+<script>
+  // Checkout da assinatura na Payt. Vazio = ainda não criado: o "Sim" leva pra /br/obrigado/.
+  const CHECKOUT = "";
+  const PROXIMA = "../obrigado/";
+  const params = new URLSearchParams(location.search);
+  ["name", "nome"].forEach(k => params.delete(k));
+  const comParams = (base) => {
+    const url = new URL(base, location.href);
+    params.forEach((v, k) => url.searchParams.set(k, v));
+    return url.toString();
+  };
+  document.querySelectorAll(".sim").forEach(a => {
+    a.href = comParams(CHECKOUT || PROXIMA);
+    a.addEventListener("click", ev => {
+      if (!window.fbq || !CHECKOUT) return;
+      fbq("track", "AddToCart", { content_name: "Colheita Abencoada App", content_ids: ["app-br-assinatura"], content_type: "product", value: 97.00, currency: "BRL", num_items: 1 });
+      ev.preventDefault();
+      setTimeout(() => { location.href = a.href; }, 300);
+    });
+  });
+  document.querySelectorAll(".nao").forEach(a => { a.href = comParams(PROXIMA); });
+  // barra fixa com o botão quando nenhum dos dois cartões de preço está na tela
+  const barra = document.getElementById("barra"), visiveis = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target));
+    const passou = document.querySelector(".price-card").getBoundingClientRect().bottom < 0;
+    const on = passou && visiveis.size === 0;
+    barra.classList.toggle("on", on); barra.setAttribute("aria-hidden", on ? "false" : "true");
+    barra.querySelector("a").tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll(".price-card").forEach(c => io.observe(c));
+  addEventListener("scroll", () => { if (document.querySelector(".price-card").getBoundingClientRect().bottom >= 0) { barra.classList.remove("on"); } }, { passive: true });
+</script>
+</body>
+</html>
