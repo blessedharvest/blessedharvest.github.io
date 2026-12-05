@@ -178,6 +178,26 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
     document.querySelectorAll(".nome2").forEach(e => { e.textContent = n; });
   }
 
+  // Contador da página (servidor do painel de recuperação, rota /ev; relatório em /pagina com a senha do painel).
+  // Manda 1 aviso por etapa: visita, vídeo, som, 25/50/75/fim com som, botão visto, clique, voltar. Nada pessoal.
+  const EV_URL = "https://colheita-recupera.colheita-recupera.workers.dev/ev";
+  let sessao = "";
+  try { sessao = sessionStorage.getItem("cb_s") || ""; } catch (e) {}
+  if (!/^[a-z0-9]{8,40}$/.test(sessao)) {
+    sessao = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    try { sessionStorage.setItem("cb_s", sessao); } catch (e) {}
+  }
+  const enviados = new Set();
+  const ev = (tipo) => {
+    if (enviados.has(tipo)) return;
+    enviados.add(tipo);
+    const corpo = JSON.stringify({ s: sessao, e: tipo, a: params.get("utm_content") || "", c: params.get("utm_campaign") || "", m: /Mobi|Android/i.test(navigator.userAgent) ? 1 : 0 });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(EV_URL, corpo))) fetch(EV_URL, { method: "POST", body: corpo, keepalive: true, mode: "no-cors" });
+    } catch (e) {}
+  };
+  ev("visita");
+
   // VSL começa sozinho: tenta com som; se o navegador bloquear, toca sem som e mostra o aviso.
   // Enquanto o vídeo em português não estiver na pasta, fica só a capa.
   const vsl = document.getElementById("vsl");
@@ -202,6 +222,25 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
   unmute.addEventListener("click", comSom);
   vsl.addEventListener("click", () => { if (vsl.muted) comSom(); });
 
+  // contador: vídeo começou, ouviu com som, quanto ouviu (só conta progresso com som)
+  vsl.addEventListener("playing", () => { ev("video_play"); if (!vsl.muted) ev("video_som"); });
+  vsl.addEventListener("volumechange", () => { if (!vsl.muted && !vsl.paused) ev("video_som"); });
+  vsl.addEventListener("timeupdate", () => {
+    const d = vsl.duration;
+    if (vsl.muted || !d || !isFinite(d)) return;
+    const f = vsl.currentTime / d;
+    if (f >= 0.25) ev("video_25");
+    if (f >= 0.5) ev("video_50");
+    if (f >= 0.75) ev("video_75");
+  });
+  vsl.addEventListener("ended", () => { if (!vsl.muted) ev("video_fim"); });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((itens) => {
+      if (itens.some((x) => x.isIntersecting)) { ev("oferta_vista"); io.disconnect(); }
+    }, { threshold: 0.5 });
+    document.querySelectorAll("[data-plano]").forEach((a) => io.observe(a));
+  }
+
   // o navegador só libera som depois de uma interação: o primeiro clique ou toque em qualquer lugar liga o som
   const primeiraInteracao = (ev) => {
     if (!vsl.muted) return;
@@ -225,7 +264,7 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
     ["pointerdown", "keydown"].forEach(t => document.removeEventListener(t, voltarNoPrimeiroToque, true));
   };
   ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, voltarNoPrimeiroToque, true));
-  window.addEventListener("popstate", () => { location.replace(BACK_URL); });
+  window.addEventListener("popstate", () => { ev("voltar"); location.replace(BACK_URL); });
 
   document.getElementById("hoje").textContent =
     new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
@@ -242,7 +281,8 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
 
   // Pixel: clique num valor = AddToCart (em reais); o InitiateCheckout e o Purchase quem dispara é a Payt; espera 300 ms pro evento sair antes de abrir o checkout
   document.querySelectorAll("[data-plano]").forEach(a => {
-    a.addEventListener("click", ev => {
+    a.addEventListener("click", clk => {
+      ev("clique");
       const valor = Number(a.dataset.plano);
       if (window.fbq) {
         fbq("track", "AddToCart", {
@@ -250,7 +290,7 @@ src="https://www.facebook.com/tr?id=2341936696595662&ev=PageView&noscript=1"
           content_ids: ["plano-br-" + valor], content_type: "product",
           value: valor, currency: "BRL", num_items: 1
         });
-        ev.preventDefault();
+        clk.preventDefault();
         setTimeout(() => { location.href = a.href; }, 300);
       }
     });
